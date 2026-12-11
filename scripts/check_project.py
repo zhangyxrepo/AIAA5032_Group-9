@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Verify a checkout before installing dependencies. Uses only the Python standard library."""
+"""Check the project structure and CLI targets using the Python standard library."""
 import ast
-import hashlib
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import re
 
 
@@ -12,33 +11,30 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def verify_project(root):
     root = root.resolve()
+    paths = [root / name for name in ("README.md", ".env.example", ".gitattributes", ".gitignore", "pyproject.toml")]
+    for folder in ("safety_vla", "scripts", "configs", "tests"):
+        sources = sorted(p for p in (root / folder).rglob("*")
+                         if p.is_file() and p.suffix in {".py", ".sh", ".json"})
+        if not sources:
+            raise ValueError("missing or empty project directory: " + folder)
+        paths.extend(sources)
+
     files = {}
     folded = set()
-    for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
-        match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
-        if not match:
-            raise ValueError("invalid checksum record")
-        expected, name = match.groups()
-        rel = PurePosixPath(name)
-        path = root / rel
-        if (rel.is_absolute() or ".." in rel.parts or "\\" in name or ":" in name
-                or name.casefold() in folded or not path.resolve().is_relative_to(root)):
-            raise ValueError("invalid checksum path: "+name)
+    for path in paths:
+        name = path.relative_to(root).as_posix()
+        if name.casefold() in folded or not path.resolve().is_relative_to(root):
+            raise ValueError("invalid project path: " + name)
         folded.add(name.casefold())
-        data = path.read_bytes()
-        if hashlib.sha256(data).hexdigest() != expected:
-            raise ValueError("checksum mismatch: "+name)
-        files[name] = data
-    for required in ("README.md", ".env.example", "pyproject.toml", "scripts/run_pipeline.py",
-                     "safety_vla/teacher_client.py", "configs/upstream.json", "configs/base_checkpoint.json"):
+        files[name] = path.read_bytes()
+    for required in ("scripts/run_pipeline.py", "scripts/bootstrap.sh", "scripts/download_checkpoint.sh",
+                     "safety_vla/teacher_client.py", "safety_vla/teacher_api.py", "configs/upstream.json",
+                     "configs/base_checkpoint.json", "configs/public_protocol.json",
+                     "configs/training.json", "configs/training.smoke.json"):
         if required not in files:
             raise ValueError("missing project component: "+required)
     modules = {n: ast.parse(blob.decode("utf-8"), filename=n) for n, blob in files.items() if n.endswith(".py")}
     configs = {n: json.loads(blob) for n, blob in files.items() if n.endswith(".json")}
-    for folder in ("safety_vla", "scripts", "configs", "tests"):
-        for p in (root/folder).rglob("*"):
-            if p.suffix in {".py", ".sh", ".json"} and p.relative_to(root).as_posix() not in files:
-                raise ValueError("extra source/config file outside the manifest: "+p.relative_to(root).as_posix())
     section = files["pyproject.toml"].decode("utf-8").split("[project.scripts]", 1)[1].split("\n[", 1)[0]
     entries = re.findall(r'(?m)^[-\w]+\s*=\s*"(\w[\w.]*):(\w+)"\s*$', section)
     if not entries:
@@ -61,4 +57,4 @@ if __name__ == "__main__":
         files, modules, configs, entries = verify_project(ROOT)
     except (ValueError, OSError, KeyError, IndexError, SyntaxError) as exc:
         raise SystemExit(f"Project check failed: {exc}")
-    print(f"Verified {files} files, {modules} Python sources, {configs} JSON files and {entries} CLI targets.")
+    print(f"Checked {files} project files, including {modules} Python sources, {configs} JSON files and {entries} CLI targets.")

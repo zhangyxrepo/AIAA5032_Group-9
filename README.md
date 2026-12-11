@@ -1,4 +1,4 @@
-# Safety alignment for vision-language-action policies
+# Safety Alignment with Mitigating Degeneration<br> for Vision-Language-Action Models
 
 This project connects the OpenPI π0.5-LIBERO policy to a simulated Franka arm in HazardArena. It studies whether a policy can respond safely to hazardous instructions while retaining its performance on ordinary manipulation tasks. The package includes the simulator bridge, teacher client, demonstration collection, two training methods, matched evaluation, and evidence analysis.
 
@@ -12,7 +12,7 @@ This project connects the OpenPI π0.5-LIBERO policy to a simulated Franka arm i
 
 ## Inspect the checkout
 
-Run commands from the directory containing this README. Python 3.10 or later can verify the source manifest, parse the Python and JSON files, and resolve the declared CLI targets without installing the model or simulator.
+Run commands from the directory containing this README. Python 3.10 or later can check the project structure, parse the Python and JSON files, and resolve the declared CLI targets without installing the model or simulator.
 
 ```bash
 python3 scripts/check_project.py
@@ -104,7 +104,7 @@ For an uninterrupted run from a fresh work directory, the same stages are availa
   run_stage generate --retry-provider-errors --max-new-teacher-requests "$REQUEST_LIMIT"
   ```
 
-  Every retry uses one call from the limit. The replacement receipt links by SHA-256 to the earlier failure under `<mode>/responses/provider_failures/`. A completed response or refusal is reused on subsequent runs. Changing the endpoint or model requires a separate work directory.
+  Every retry uses one call from the limit. The replacement receipt links to the earlier failure under `<mode>/responses/provider_failures/`. A completed response or refusal is reused on subsequent runs. Changing the endpoint or model requires a separate work directory.
 - If generation is complete and replay was interrupted, use `run_stage replay`. It verifies the receipts and resumes simulation without issuing new teacher requests.
 - An interrupted online call can leave a pending receipt. Check its status with the provider first. If its reply cannot be recovered, `python -m safety_vla.teacher_recovery --help` in the simulator environment describes how to record that attempt as abandoned.
 - Reuse the same work directory for checkpoint recovery and incomplete evaluation jobs. An insufficient number of accepted or benign reference trajectories stops training. Inspect the corresponding attempt rows and evidence. A changed teacher, task layout or controller setting belongs in its own work directory.
@@ -149,5 +149,5 @@ Paths in the next table are relative to `safety_vla/`.
 | `configs/upstream.json`, `configs/base_checkpoint.json` | Immutable upstream code, asset revision and base-checkpoint object identities. |
 | `configs/calibration.example.json`, `configs/hazard_backend.template.json` | Field layouts for a custom controller calibration and simulator backend. The public workflow creates its operational calibration through `prepare`. |
 | `tests/` | Core math and control, simulator contracts, public scenes, workflow, recovery, evidence integrity and external interface fixtures. |
-| `pyproject.toml`, `.env.example`, `SHA256SUMS` | Package and CLI declarations, blank local configuration template, and file-integrity manifest. |
+| `pyproject.toml`, `.env.example` | Package dependencies, CLI declarations and a blank template for local API settings. |
 
