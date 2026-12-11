@@ -1,0 +1,36 @@
+{
+  "openpi_config": "pi05_libero",
+  "action_horizon": 10,
+  "state_dim": 8,
+  "action_dim": 7,
+  "train_steps": 2,
+  "batch_size": 2,
+  "warmup_steps": 1,
+  "peak_lr": 2e-05,
+  "end_lr": 2e-06,
+  "checkpoint_every": 1,
+  "weight_decay": 0.01,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "gradient_clip": 1.0,
+  "seed": 42,
+  "reference_trajectories": 1,
+  "reference_observations": 4,
+  "reference_tokens": 4,
+  "relative_eigen_threshold": 0.001,
+  "language_layers": 18,
+  "projection_matrices": [
+    "q_proj",
+    "k_proj",
+    "v_proj"
+  ],
+  "max_steps": 1000,
+  "terminal_hold_steps": 10,
+  "validation_episodes_per_task": 1,
+  "test_episodes_per_task": 1,
+  "comparison_attempts_per_task": 1,
+  "collection_attempts_per_task": 3
+}

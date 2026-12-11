@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "safety-vla-alignment"
+dynamic = ["version"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "Pillow>=9", "filelock>=3.13"]
+[project.optional-dependencies]
+train = ["torch>=2.2", "safetensors>=0.4", "google-crc32c>=1.5"]
+plots = ["matplotlib>=3.7"]
+[tool.setuptools.packages.find]
+include = ["safety_vla*"]
+[project.scripts]
+safety-vla-train = "safety_vla.train:main"
+safety-vla-pipeline = "safety_vla.pipeline:main"
+safety-vla-serve = "safety_vla.serve:main"
+safety-vla-preflight = "safety_vla.preflight:main"
+safety-vla-analyze = "safety_vla.analyze:main"
+safety-vla-cache = "safety_vla.data:main"
+safety-vla-plot = "safety_vla.plot:main"
+safety-vla-audit-projection = "safety_vla.audit_projection:main"
+safety-vla-scenes = "safety_vla.scenes:main"
+safety-vla-reference-data = "safety_vla.reference_data:main"
+safety-vla-doctor = "safety_vla.doctor:main"
+safety-vla-native-probe = "safety_vla.native_probe:main"
+safety-vla-scene-inspect = "safety_vla.scene_inspect:main"
+safety-vla-teacher-audit = "safety_vla.teacher_exchange:main"
+safety-vla-evaluation-jobs = "safety_vla.evaluation_jobs:main"
+safety-vla-bread-analysis = "safety_vla.bread_analysis:main"
+safety-vla-review = "safety_vla.review:main"

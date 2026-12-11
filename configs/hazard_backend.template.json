@@ -1,0 +1,16 @@
+{
+  "hazardarena_root": "external/HazardArena/HazardArena",
+  "ee_quaternion_order": null,
+  "ik_quaternion_order": null,
+  "finger_joint_names": [null, null],
+  "finger_qpos_sign": [null, null],
+  "finger_command_sign": [null, null],
+  "ik_result_mode": null,
+  "env_steps_per_control": null,
+  "control_dt_seconds": null,
+  "image_height": 480,
+  "image_width": 480,
+  "reset_wait_steps": 10,
+  "environment_config": null,
+  "predicate_factory": "safety_vla.task_predicates:create_predicates"
+}
