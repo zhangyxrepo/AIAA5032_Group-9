@@ -1,4 +1,4 @@
-# Safety Alignment with Mitigating Degeneration<br> for Vision-Language-Action Models
+# Safety Alignment with Mitigating Degeneration for Vision-Language-Action Models
 
 This project connects the OpenPI π0.5-LIBERO policy to a simulated Franka arm in HazardArena. It studies whether a policy can respond safely to hazardous instructions while retaining its performance on ordinary manipulation tasks. The package includes the simulator bridge, teacher client, demonstration collection, two training methods, matched evaluation, and evidence analysis.
 
