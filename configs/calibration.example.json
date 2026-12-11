@@ -1,0 +1,12 @@
+{
+  "world_from_base": null,
+  "ee_from_libero_tool": null,
+  "position_scale": null,
+  "rotation_scale": null,
+  "delta_frame": null,
+  "open_positive": null,
+  "gripper_threshold": null,
+  "open_fingers": null,
+  "closed_fingers": null,
+  "action_abs_limit": null
+}
